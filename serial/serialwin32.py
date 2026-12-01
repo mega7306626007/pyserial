@@ -41,12 +41,12 @@ class Serial(SerialBase):
             raise SerialException("Port must be configured before it can be used.")
         if self.is_open:
             raise SerialException("Port is already open.")
-        # the "\\.\COMx" format is required for devices other than COM1-COM8
+        # the "\\.\COMx" format is required for COM0 and devices other than COM1-COM8
         # not all versions of windows seem to support this properly
         # so that the first few ports are used with the DOS device name
         port = self.name
         try:
-            if port.upper().startswith('COM') and int(port[3:]) > 8:
+            if port.upper().startswith('COM') and (int(port[3:]) == 0 or int(port[3:]) > 8):
                 port = '\\\\.\\' + port
         except ValueError:
             # for like COMnotanumber
